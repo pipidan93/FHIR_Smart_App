@@ -1,0 +1,2513 @@
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#173b34;font:16px/1.5 system-ui,sans-serif}header{background:white;border-bottom:1px solid #dde4dd}main,header .bar{width:min(1080px,92%);margin:auto}.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}.bar b{display:flex;gap:8px;font-size:23px;letter-spacing:-1px}.bar span,footer,p{color:#526660;font-size:15px}header span{margin-left:auto}.top{justify-content:space-between;padding:32px 0}h1,h2{font-family:Georgia,serif;font-weight:400;margin:6px 0;line-height:1.15}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:29px}small{font-size:11px;font-weight:750;letter-spacing:1.6px;color:#387064}#welcome{margin:9vh 0;max-width:660px}#welcome p{font-size:18px}button,input,select,.primary{font:inherit;font-size:14px;background:white;color:#164c40;padding:11px 14px;border:1px solid #adbfba;border-radius:9px;max-width:100%}button,.primary{cursor:pointer;font-weight:650}a{color:#115949}.primary{background:#155a49;color:white;text-decoration:none;display:inline-block;border-color:#155a49}button:hover,.primary:hover{box-shadow:0 0 0 3px #b3d6c6}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}.card{background:white;padding:26px;border:1px solid #dbe2db;border-radius:18px;margin-bottom:20px;min-width:0}.mint{background:#e3f2e9}.row{padding:13px 0;border-top:1px solid #ceded5;display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}.row button{padding:5px 9px}.chip{background:#ffe6ae;color:#643d0d;font-size:13px;font-weight:bold;padding:4px 10px;border-radius:20px}form{display:flex;flex-wrap:wrap;align-items:end;gap:9px;margin:18px 0}label{font-size:13px}select,input{display:block;margin-top:4px}input{width:90px}details{border-top:1px solid #dbe2db;padding:12px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}li{margin:6px 0}#qr img{max-width:100%;height:auto}textarea{width:100%}footer{padding:14px 0 40px}#notice,#message,#share-status{color:#854215}#welcome button{margin-top:12px}
+@media(max-width:780px){.grid{display:block}.card{padding:18px}}
+@media print{body{background:white;font-size:11pt}button,.primary,form,#sharing,#message{display:none!important}.grid{display:block}.card{padding:10px}details,.row{break-inside:avoid}h1,h2{font-size:18pt}main{width:100%}}
+dialog{width:min(690px,95%);padding:26px;border:none;border-radius:16px;color:#173b34;overflow-wrap:anywhere}dialog::backdrop{background:#0d302f80}dialog button{float:right}dialog p{margin:5px 0}dialog h3{border-top:1px solid #ceded5;padding-top:10px}#preview{margin-bottom:10px}#message:empty,#notice:empty{display:none}
+
+#contact span{display:block;overflow-wrap:anywhere}
+#date{width:185px}label,.top>div,.row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#stats .row>div,#totals .row>div{color:#526660;font-size:15px}
+#stats .row{margin-top:10px}
+#erase,#log{margin:4px 0}
+button:disabled{opacity:.55;cursor:default}
+@media print{.controls,#strength{display:none!important}#stats .row{break-inside:avoid}}
+
+/* Daily Upper Limit Progress */
+.ul-progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 10px 0;
+  accent-color: #216452;
+}
+
+.ul-progress.at-limit {
+  accent-color: #d97706;
+}
+
+.ul-progress.over-limit {
+  accent-color: #c24141;
+}
+
+.ul-warning {
+  color: #a12424;
+  background: #fdf0f0;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.ul-caution {
+  color: #92400e;
+  background: #fff7e6;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.reference-link {
+  display: inline-block;
+  color: #216452;
+  margin-top: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+/* Safety and reference panel */
+
+.safety-box {
+  width: 100%;
+  flex-basis: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #cfe3d8;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.safety-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.safety-header strong {
+  color: #174b3d;
+}
+
+.ul-progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin: 14px 0;
+  appearance: none;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #dce8e2;
+  --bar-color: #216452;
+}
+
+.ul-progress::-webkit-progress-bar {
+  background: #dce8e2;
+  border-radius: 20px;
+}
+
+.ul-progress::-webkit-progress-value {
+  background: var(--bar-color);
+  border-radius: 20px;
+}
+
+.ul-progress::-moz-progress-bar {
+  background: var(--bar-color);
+  border-radius: 20px;
+}
+
+.ul-progress.at-limit {
+  --bar-color: #d97706;
+}
+
+.ul-progress.over-limit {
+  --bar-color: #c24141;
+}
+
+.ul-note {
+  color: #52675e;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.ul-warning {
+  color: #8b2020;
+  background: #fff0f0;
+  border-left: 5px solid #c24141;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+.ul-caution {
+  color: #854d0e;
+  background: #fff6df;
+  border-left: 5px solid #d97706;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.ul-unavailable {
+  color: #566860;
+  font-size: 0.95rem;
+  padding: 8px 0;
+}
+
+.effect-details {
+  margin: 12px 0;
+  padding: 10px 0;
+  border-top: 1px solid #d6e4dc;
+}
+
+.effect-details summary {
+  cursor: pointer;
+  color: #216452;
+  font-weight: 600;
+}
+
+.effect-details p {
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.reference-link {
+  display: inline-block;
+  color: #216452;
+  font-weight: 600;
+  text-decoration: underline;
+  margin-top: 6px;
+}
+
+.reference-link:hover {
+  color: #103f32;
+}
+
+/* Drug-supplement interactions */
+
+.interaction-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #bdd7ca;
+}
+
+.interaction-section h3 {
+  color: #173e34;
+  margin-bottom: 12px;
+}
+
+.interaction-intro,
+.interaction-note {
+  color: #52675e;
+  line-height: 1.5;
+}
+
+.interaction-note {
+  font-size: 0.9rem;
+}
+
+.interaction-card {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 5px solid #d97706;
+  background: #fff8e8;
+  color: #694417;
+}
+
+.interaction-card p {
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.interaction-neutral {
+  color: #52675e;
+  background: #f2f6f3;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+/* History status */
+
+.history-status {
+  color: #216452;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+
+  .safety-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .safety-box {
+    padding: 12px;
+  }
+
+  .interaction-card {
+    padding: 12px;
+  }
+
+}
+/* Visit Summary */
+
+#sheet {
+  width: min(850px, 92vw);
+  max-height: 88vh;
+  padding: 32px;
+  border: 1px solid #d5e4db;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #173e34;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#sheet::backdrop {
+  background: rgba(15, 45, 36, 0.45);
+}
+
+#report h3 {
+  font-size: 1.15rem;
+  color: #216452;
+  margin-top: 30px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d6e6dc;
+}
+
+#report p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.summary-patient {
+  background: #edf6f0;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.summary-patient strong {
+  font-size: 1.2rem;
+}
+
+.summary-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.summary-table th {
+  background: #216452;
+  color: white;
+  padding: 13px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.summary-table td {
+  padding: 13px;
+  border-bottom: 1px solid #dce8e0;
+}
+
+.summary-table tbody tr:nth-child(even) {
+  background: #f2f8f4;
+}
+
+.summary-table .summary-over-limit td {
+  background: #fde8e8;
+  color: #9b2929;
+  font-weight: 600;
+}
+
+.summary-table .summary-at-limit td {
+  background: #fff2d6;
+  color: #86500c;
+  font-weight: 600;
+}
+
+.summary-interaction {
+  padding: 18px;
+  margin: 16px 0;
+  background: #fff7e5;
+  border-left: 5px solid #d97706;
+  border-radius: 12px;
+  color: #674414;
+}
+
+.summary-details {
+  margin: 12px 0;
+  padding: 14px 18px;
+  background: #f4f8f5;
+  border: 1px solid #dce8e0;
+  border-radius: 12px;
+}
+
+.summary-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #216452;
+}
+
+.summary-details[open] {
+  background: #fbfdfb;
+}
+
+.summary-details li {
+  margin: 8px 0;
+}
+
+.summary-note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #52675e;
+}
+
+#report ul {
+  padding-left: 22px;
+  line-height: 1.7;
+}
+
+#closeSheet {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+@media (max-width: 650px) {
+
+  #sheet {
+    padding: 18px;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    padding: 9px;
+    font-size: 0.9rem;
+  }
+
+}
+/* =====================================================
+   Supplement Memory
+   Patient-controlled export interface
+   ===================================================== */
+
+
+/* ---------- Export dialog ---------- */
+
+#exportDialog {
+
+  width: min(920px, 94vw);
+
+  max-width: 94vw;
+
+  max-height: 90vh;
+
+  padding: 28px;
+
+  border: 1px solid #dce6e3;
+
+  border-radius: 20px;
+
+  background: #f8faf9;
+
+  color: #203b36;
+
+  box-shadow: 0 20px 65px rgba(20, 60, 50, 0.18);
+
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  font-family: inherit;
+
+}
+
+#exportDialog::backdrop {
+
+  background: rgba(15, 39, 34, 0.48);
+
+}
+
+#exportDialog * {
+
+  box-sizing: border-box;
+
+}
+
+
+/* ---------- Header ---------- */
+
+.export-toolbar {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 16px;
+
+  flex-wrap: wrap;
+
+}
+
+.export-toolbar h2 {
+
+  margin: 0;
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  color: #173e35;
+
+}
+
+.export-introduction {
+
+  color: #596f68;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  margin: 12px 0 20px;
+
+}
+
+
+/* ---------- Buttons ---------- */
+
+button.export-primary,
+
+button.export-secondary {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 40px;
+
+  padding: 10px 17px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  cursor: pointer;
+
+  transition:
+
+    background 0.2s ease,
+
+    border-color 0.2s ease;
+
+}
+
+button.export-primary {
+
+  background: #176b58;
+
+  border: 1px solid #176b58;
+
+  color: #ffffff;
+
+}
+
+button.export-primary:hover {
+
+  background: #105443;
+
+  border-color: #105443;
+
+}
+
+button.export-secondary {
+
+  background: #ffffff;
+
+  border: 1px solid #cbdcd6;
+
+  color: #245a4d;
+
+}
+
+button.export-secondary:hover {
+
+  background: #edf5f2;
+
+}
+
+button.export-primary:disabled {
+
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+}
+
+button.export-primary:focus-visible,
+
+button.export-secondary:focus-visible,
+
+.export-option input:focus-visible,
+
+#exportPreset:focus-visible {
+
+  outline: 3px solid #58a992;
+
+  outline-offset: 3px;
+
+}
+
+#openExport {
+
+  margin-left: 10px;
+
+  margin-bottom: 10px;
+
+}
+
+
+/* ---------- Preset selector ---------- */
+
+.export-presets {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-bottom: 18px;
+
+}
+
+.export-presets label {
+
+  font-weight: 600;
+
+  color: #244c42;
+
+}
+
+#exportPreset {
+
+  min-width: 220px;
+
+  min-height: 42px;
+
+  padding: 8px 14px;
+
+  border: 1px solid #cbdcd6;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #25483f;
+
+  font: inherit;
+
+}
+
+
+/* ---------- Checkbox panel ---------- */
+
+.export-options {
+
+  margin: 0;
+
+  padding: 20px;
+
+  border: 1px solid #d7e5df;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+}
+
+.export-options legend {
+
+  padding: 0 8px;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: #244c42;
+
+}
+
+.export-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+}
+
+.export-option {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px;
+
+  min-height: 48px;
+
+  border: 1px solid #e3ebe7;
+
+  border-radius: 10px;
+
+  background: #fbfcfb;
+
+  color: #29483f;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+}
+
+.export-option:hover {
+
+  background: #eef7f3;
+
+}
+
+.export-option:has(input:checked) {
+
+  background: #eaf5ef;
+
+  border-color: #a6cebc;
+
+}
+
+.export-option input[type="checkbox"] {
+
+  width: 18px;
+
+  height: 18px;
+
+  min-width: 18px;
+
+  margin: 0;
+
+  accent-color: #176b58;
+
+  cursor: pointer;
+
+}
+
+
+/* ---------- Privacy information ---------- */
+
+.export-privacy {
+
+  margin: 16px 0;
+
+  padding: 14px 16px;
+
+  border-left: 4px solid #bd8b35;
+
+  border-radius: 8px;
+
+  background: #fff8e9;
+
+  color: #745321;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+}
+
+.export-note {
+
+  margin: 10px 0;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  color: #586e67;
+
+}
+
+
+/* ---------- Selection controls ---------- */
+
+.export-actions {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 18px 0;
+
+}
+
+.export-print-bar {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  padding: 15px 0;
+
+  border-top: 1px solid #dbe7e1;
+
+}
+
+.export-counter {
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #386655;
+
+}
+
+
+/* ---------- Export preview ---------- */
+
+.export-preview {
+
+  margin-top: 12px;
+
+  padding: 30px;
+
+  border: 1px solid #dce6e2;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #233b34;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+
+}
+
+.export-report-header {
+
+  display: block;
+
+  position: static;
+
+  padding: 0 0 18px;
+
+  margin: 0 0 22px;
+
+  border-bottom: 2px solid #226c59;
+
+  background: transparent;
+
+}
+
+.export-brand {
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  color: #176b58;
+
+}
+
+.export-report-header h2 {
+
+  margin: 6px 0;
+
+  font-size: 27px;
+
+  color: #173e35;
+
+}
+
+.export-report-header p {
+
+  margin: 4px 0;
+
+  font-size: 13px;
+
+  color: #63786f;
+
+}
+
+
+/* ---------- Report sections ---------- */
+
+.export-report-section {
+
+  margin: 0 0 24px;
+
+  padding: 0 0 18px;
+
+  border-bottom: 1px solid #e1e9e5;
+
+  background: transparent;
+
+  box-shadow: none;
+
+}
+
+.export-report-section h3 {
+
+  margin: 0 0 12px;
+
+  color: #1c5949;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+}
+
+.export-report-section h4 {
+
+  margin: 16px 0 8px;
+
+  font-size: 15px;
+
+  color: #315e51;
+
+}
+
+.export-report-section p {
+
+  margin: 6px 0;
+
+  line-height: 1.6;
+
+}
+
+
+/* ---------- Nutrient table ---------- */
+
+.export-table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  margin: 12px 0;
+
+  font-size: 14px;
+
+}
+
+.export-table th,
+
+.export-table td {
+
+  padding: 12px 10px;
+
+  border: 1px solid #dbe6e1;
+
+  text-align: left;
+
+  vertical-align: top;
+
+  overflow-wrap: anywhere;
+
+}
+
+.export-table th {
+
+  background: #eaf4ef;
+
+  color: #245948;
+
+  font-weight: 700;
+
+}
+
+.export-table .export-over-limit td {
+
+  background: #fff0ee;
+
+  color: #a42f26;
+
+  font-weight: 700;
+
+}
+
+.export-table .export-at-limit td {
+
+  background: #fff6df;
+
+  color: #815610;
+
+  font-weight: 700;
+
+}
+
+
+/* ---------- Interaction cards ---------- */
+
+.export-interaction {
+
+  margin: 12px 0;
+
+  padding: 16px;
+
+  border: 1px solid #ead4a9;
+
+  border-left: 4px solid #bf8527;
+
+  border-radius: 10px;
+
+  background: #fff9ef;
+
+  color: #65491d;
+
+}
+
+.export-interaction strong {
+
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 15px;
+
+}
+
+.export-reference {
+
+  font-size: 12px;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* ---------- Adverse effects ---------- */
+
+.export-effect {
+
+  margin: 12px 0;
+
+  padding: 14px;
+
+  border: 1px solid #dce6e2;
+
+  border-radius: 10px;
+
+  background: #f7faf8;
+
+}
+
+.export-effect strong {
+
+  color: #255648;
+
+}
+
+
+/* ---------- Clinical data ---------- */
+
+.export-clinical-list {
+
+  margin: 8px 0;
+
+  padding-left: 22px;
+
+}
+
+.export-clinical-list li {
+
+  margin: 7px 0;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+
+}
+
+.export-period {
+
+  font-weight: 600;
+
+  color: #245948;
+
+}
+
+
+/* ---------- Limitations ---------- */
+
+.export-limitations {
+
+  margin-bottom: 0;
+
+  padding: 18px;
+
+  border: 1px solid #dce6e2;
+
+  border-radius: 12px;
+
+  background: #f5f8f6;
+
+  font-size: 13px;
+
+  color: #52675f;
+
+}
+
+.export-limitations h3 {
+
+  font-size: 16px;
+
+}
+
+.export-empty {
+
+  padding: 30px 10px;
+
+  text-align: center;
+
+  color: #63786f;
+
+}
+
+.export-error {
+
+  padding: 16px;
+
+  color: #a42f26;
+
+  background: #fff0ee;
+
+  border-radius: 10px;
+
+}
+
+
+/* ---------- Mobile layout ---------- */
+
+@media screen and (max-width: 650px) {
+
+  #exportDialog {
+
+    width: 96vw;
+
+    max-width: 96vw;
+
+    padding: 16px;
+
+  }
+
+  .export-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .export-preview {
+
+    padding: 16px;
+
+  }
+
+  .export-toolbar h2 {
+
+    font-size: 21px;
+
+  }
+
+  .export-table {
+
+    font-size: 12px;
+
+  }
+
+  .export-table th,
+
+  .export-table td {
+
+    padding: 7px 5px;
+
+  }
+
+  .export-print-bar {
+
+    align-items: stretch;
+
+    flex-direction: column;
+
+  }
+
+  #exportPreset {
+
+    width: 100%;
+
+  }
+
+  #openExport {
+
+    margin-left: 0;
+
+  }
+
+}
+
+
+/* =====================================================
+   Print and PDF layout
+   ===================================================== */
+
+@media print {
+
+  html:has(#exportDialog[open]),
+
+  body:has(#exportDialog[open]) {
+
+    width: auto !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    max-height: none !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    background: #ffffff !important;
+
+  }
+
+  /* Hide all original application content */
+
+  body:has(#exportDialog[open])
+  > :not(#exportDialog) {
+
+    display: none !important;
+
+  }
+
+  /* Remove dialog restrictions */
+
+  #exportDialog[open] {
+
+    display: block !important;
+
+    position: static !important;
+
+    inset: auto !important;
+
+    width: 100% !important;
+
+    max-width: none !important;
+
+    height: auto !important;
+
+    max-height: none !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    overflow: visible !important;
+
+    background: #ffffff !important;
+
+    color: #000000 !important;
+
+    transform: none !important;
+
+  }
+
+  #exportDialog::backdrop {
+
+    display: none !important;
+
+    background: transparent !important;
+
+  }
+
+  /* Print only the selected report */
+
+  #exportDialog[open] > :not(#exportPreview) {
+
+    display: none !important;
+
+  }
+
+  #exportPreview {
+
+    display: block !important;
+
+    position: static !important;
+
+    width: 100% !important;
+
+    max-width: none !important;
+
+    height: auto !important;
+
+    max-height: none !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    overflow: visible !important;
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    background: #ffffff !important;
+
+    color: #000000 !important;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10.5pt;
+
+    line-height: 1.45;
+
+  }
+
+  #exportPreview .export-report-header {
+
+    margin-bottom: 16pt;
+
+    padding-bottom: 10pt;
+
+    border-bottom: 1.5pt solid #333333;
+
+  }
+
+  #exportPreview h2 {
+
+    font-size: 20pt;
+
+    color: #111111;
+
+  }
+
+  #exportPreview h3 {
+
+    font-size: 13pt;
+
+    margin: 12pt 0 6pt;
+
+    color: #111111;
+
+    break-after: avoid;
+
+    page-break-after: avoid;
+
+  }
+
+  #exportPreview h4 {
+
+    font-size: 11pt;
+
+    break-after: avoid;
+
+  }
+
+  #exportPreview p,
+
+  #exportPreview li {
+
+    orphans: 3;
+
+    widows: 3;
+
+  }
+
+  #exportPreview .export-report-section {
+
+    margin-bottom: 12pt;
+
+    padding-bottom: 8pt;
+
+    border-bottom: 0.5pt solid #cccccc;
+
+  }
+
+  #exportPreview .export-table {
+
+    width: 100%;
+
+    font-size: 10pt;
+
+    border-collapse: collapse;
+
+  }
+
+  #exportPreview .export-table th,
+
+  #exportPreview .export-table td {
+
+    padding: 6pt;
+
+    border: 0.5pt solid #999999;
+
+  }
+
+  #exportPreview thead {
+
+    display: table-header-group;
+
+  }
+
+  #exportPreview tr,
+
+  #exportPreview .export-interaction,
+
+  #exportPreview .export-effect,
+
+  #exportPreview .export-clinical-list li {
+
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+
+  }
+
+  #exportPreview .export-interaction,
+
+  #exportPreview .export-effect {
+
+    padding: 9pt;
+
+    border: 1pt solid #777777;
+
+    border-radius: 0;
+
+    color: #111111;
+
+  }
+
+  #exportPreview .export-note,
+
+  #exportPreview .export-reference,
+
+  #exportPreview .export-limitations {
+
+    font-size: 9pt;
+
+    color: #333333;
+
+  }
+
+  #exportPreview .export-limitations {
+
+    padding: 10pt;
+
+    border: 0.5pt solid #999999;
+
+    border-radius: 0;
+
+  }
+
+  #exportPreview .export-brand {
+
+    color: #333333;
+
+  }
+
+  #exportPreview .export-over-limit td,
+
+  #exportPreview .export-at-limit td {
+
+    font-weight: bold;
+
+  }
+
+}
+
+@page {
+
+  margin: 16mm;
+
+}
+/* =====================================================
+   Supplement Memory
+   Export readability improvements
+   ===================================================== */
+
+
+/* ---------- Adverse effects ---------- */
+
+#exportPreview .export-effect {
+
+  margin: 12px 0;
+
+  padding: 14px 18px;
+
+  background: #f5f9f7;
+
+  border: 1px solid #d9e7df;
+
+  border-left: 4px solid #43866e;
+
+  border-radius: 10px;
+
+}
+
+#exportPreview .export-effect-title {
+
+  display: block;
+
+  color: #215846;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  margin-bottom: 8px;
+
+}
+
+#exportPreview .export-effect-list {
+
+  margin: 6px 0 10px;
+
+  padding-left: 22px;
+
+  list-style-type: disc;
+
+}
+
+#exportPreview .export-effect-list li {
+
+  display: list-item;
+
+  margin: 5px 0;
+
+  line-height: 1.5;
+
+}
+
+#exportPreview .export-reference {
+
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 12px;
+
+  color: #256b58;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* ---------- Demonstration label ---------- */
+
+#exportPreview .export-demo-label {
+
+  display: inline-block;
+
+  margin-top: 9px;
+
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  background: #edf5f1;
+
+  color: #356651;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+}
+
+
+/* ---------- Limitations ---------- */
+
+#exportPreview .export-limitations-list {
+
+  margin: 8px 0;
+
+  padding-left: 20px;
+
+}
+
+#exportPreview .export-limitations-list li {
+
+  display: list-item;
+
+  margin: 6px 0;
+
+  line-height: 1.5;
+
+}
+
+
+/* =====================================================
+   Optimized PDF and print layout
+   ===================================================== */
+
+@media print {
+
+  #exportPreview {
+
+    font-family: Arial, Helvetica, sans-serif !important;
+
+    font-size: 10.5pt !important;
+
+    line-height: 1.35 !important;
+
+  }
+
+  /* Report header */
+
+  #exportPreview .export-report-header {
+
+    margin: 0 0 10pt !important;
+
+    padding: 0 0 7pt !important;
+
+    break-inside: avoid;
+
+    break-after: avoid;
+
+  }
+
+  #exportPreview .export-brand {
+
+    font-size: 9pt !important;
+
+    letter-spacing: 1.5px;
+
+  }
+
+  #exportPreview h2 {
+
+    font-size: 19pt !important;
+
+    margin: 4pt 0 !important;
+
+  }
+
+  #exportPreview .export-report-header p {
+
+    font-size: 9pt !important;
+
+    margin: 2pt 0 !important;
+
+  }
+
+  #exportPreview .export-demo-label {
+
+    padding: 3pt 0 !important;
+
+    margin: 3pt 0 !important;
+
+    background: transparent !important;
+
+    color: #333333 !important;
+
+    font-size: 9pt !important;
+
+  }
+
+  /* Section spacing */
+
+  #exportPreview .export-report-section {
+
+    margin: 0 0 9pt !important;
+
+    padding: 0 0 6pt !important;
+
+    border-bottom: 0.5pt solid #cccccc;
+
+    box-shadow: none !important;
+
+  }
+
+  #exportPreview h3 {
+
+    font-size: 12.5pt !important;
+
+    margin: 8pt 0 5pt !important;
+
+    padding: 0 !important;
+
+    break-after: avoid;
+
+    page-break-after: avoid;
+
+  }
+
+  #exportPreview h4 {
+
+    font-size: 10.5pt !important;
+
+    margin: 7pt 0 4pt !important;
+
+    break-after: avoid;
+
+  }
+
+  #exportPreview p {
+
+    margin: 3pt 0 !important;
+
+    line-height: 1.35 !important;
+
+  }
+
+  /* Keep short sections together */
+
+  #exportPreview [data-export-section="patient"],
+
+  #exportPreview [data-export-section="contact"],
+
+  #exportPreview [data-export-section="safety"],
+
+  #exportPreview [data-export-section="supplements"] {
+
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+
+  }
+
+  /* Table */
+
+  #exportPreview .export-table {
+
+    width: 100%;
+
+    margin: 6pt 0 !important;
+
+    font-size: 10pt !important;
+
+  }
+
+  #exportPreview .export-table th,
+
+  #exportPreview .export-table td {
+
+    padding: 5pt 6pt !important;
+
+    line-height: 1.3 !important;
+
+  }
+
+  /* Interactions */
+
+  #exportPreview .export-interaction {
+
+    padding: 8pt !important;
+
+    margin: 6pt 0 !important;
+
+    border: 0.75pt solid #777777 !important;
+
+    border-radius: 0 !important;
+
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+
+  }
+
+  #exportPreview .export-interaction strong {
+
+    font-size: 10.5pt !important;
+
+    margin-bottom: 4pt !important;
+
+  }
+
+  /* Adverse effects */
+
+  #exportPreview .export-effect {
+
+    padding: 7pt 9pt !important;
+
+    margin: 5pt 0 !important;
+
+    border: 0.5pt solid #aaaaaa !important;
+
+    border-left: 2pt solid #555555 !important;
+
+    border-radius: 0 !important;
+
+    background: transparent !important;
+
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+
+  }
+
+  #exportPreview .export-effect-title {
+
+    font-size: 10.5pt !important;
+
+    font-weight: bold;
+
+    color: #111111 !important;
+
+    margin-bottom: 3pt !important;
+
+  }
+
+  #exportPreview .export-effect-list {
+
+    margin: 3pt 0 !important;
+
+    padding-left: 16pt !important;
+
+  }
+
+  #exportPreview .export-effect-list li {
+
+    display: list-item !important;
+
+    margin: 2pt 0 !important;
+
+    font-size: 10pt !important;
+
+    line-height: 1.3 !important;
+
+  }
+
+  #exportPreview .export-reference {
+
+    font-size: 8.5pt !important;
+
+    margin-top: 4pt !important;
+
+    color: #333333 !important;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+  }
+
+  /* Prescription and clinical records */
+
+  #exportPreview .export-clinical-list {
+
+    margin: 4pt 0 !important;
+
+    padding-left: 16pt !important;
+
+  }
+
+  #exportPreview .export-clinical-list li {
+
+    margin: 3pt 0 !important;
+
+    font-size: 10pt !important;
+
+    line-height: 1.35 !important;
+
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+
+  }
+
+  /* Notes */
+
+  #exportPreview .export-note {
+
+    font-size: 9pt !important;
+
+    margin: 4pt 0 !important;
+
+    line-height: 1.35 !important;
+
+    color: #333333 !important;
+
+    break-before: avoid;
+
+  }
+
+  /* Sources and limitations */
+
+  #exportPreview .export-limitations {
+
+    padding: 8pt 10pt !important;
+
+    margin: 8pt 0 0 !important;
+
+    border: 0.5pt solid #aaaaaa !important;
+
+    border-radius: 0 !important;
+
+    background: transparent !important;
+
+    break-inside: auto;
+
+    page-break-inside: auto;
+
+  }
+
+  #exportPreview .export-limitations h3 {
+
+    font-size: 11pt !important;
+
+    margin: 0 0 5pt !important;
+
+  }
+
+  #exportPreview .export-limitations-list {
+
+    margin: 0 !important;
+
+    padding-left: 15pt !important;
+
+  }
+
+  #exportPreview .export-limitations-list li {
+
+    font-size: 9pt !important;
+
+    line-height: 1.3 !important;
+
+    margin: 3pt 0 !important;
+
+    break-inside: avoid;
+
+  }
+
+}
+
+@page {
+
+  size: Letter;
+
+  margin: 14mm;
+
+}
+/* =====================================================
+   Supplement Memory
+   FHIR Bundle preview
+   ===================================================== */
+
+.export-button-group {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+}
+
+button.export-secondary:disabled {
+
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+}
+
+
+/* ---------- FHIR dialog ---------- */
+
+#fhirPreviewDialog {
+
+  width: min(850px, 94vw);
+
+  max-width: 94vw;
+
+  max-height: 90vh;
+
+  padding: 28px;
+
+  border: 1px solid #d7e5df;
+
+  border-radius: 20px;
+
+  background: #f8faf9;
+
+  color: #203b36;
+
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  box-shadow: 0 20px 65px rgba(20, 60, 50, 0.2);
+
+}
+
+#fhirPreviewDialog::backdrop {
+
+  background: rgba(15, 39, 34, 0.5);
+
+}
+
+#fhirPreviewDialog * {
+
+  box-sizing: border-box;
+
+}
+
+.fhir-preview-header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+}
+
+.fhir-preview-header h2 {
+
+  margin: 0;
+
+  font-size: 24px;
+
+  color: #173e35;
+
+}
+
+#fhirPreviewDialog h3 {
+
+  margin: 22px 0 10px;
+
+  font-size: 17px;
+
+  color: #245948;
+
+}
+
+
+/* ---------- Local status ---------- */
+
+.fhir-local-notice {
+
+  margin: 18px 0;
+
+  padding: 14px 16px;
+
+  background: #e8f5ee;
+
+  border: 1px solid #bddfce;
+
+  border-radius: 10px;
+
+  color: #205c46;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+}
+
+
+/* ---------- Overview cards ---------- */
+
+.fhir-overview {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin: 20px 0;
+
+}
+
+.fhir-overview-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding: 16px;
+
+  border: 1px solid #dce8e2;
+
+  background: #ffffff;
+
+  border-radius: 12px;
+
+}
+
+.fhir-overview-card span {
+
+  color: #647970;
+
+  font-size: 13px;
+
+}
+
+.fhir-overview-card strong {
+
+  color: #175b48;
+
+  font-size: 20px;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* ---------- Disclosure lists ---------- */
+
+.fhir-identity-list,
+
+.fhir-section-list {
+
+  margin: 10px 0;
+
+  padding: 16px 16px 16px 38px;
+
+  border: 1px solid #dce8e2;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+
+}
+
+.fhir-identity-list li,
+
+.fhir-section-list li {
+
+  margin: 8px 0;
+
+  font-size: 14px;
+
+  color: #2c4b41;
+
+  line-height: 1.5;
+
+}
+
+
+/* ---------- JSON viewer ---------- */
+
+.fhir-json-details {
+
+  margin: 20px 0;
+
+  border: 1px solid #d9e7e0;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  overflow: hidden;
+
+}
+
+.fhir-json-details summary {
+
+  padding: 16px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  color: #245948;
+
+}
+
+.fhir-json-details summary:hover {
+
+  background: #edf5f1;
+
+}
+
+.fhir-json {
+
+  margin: 0;
+
+  padding: 20px;
+
+  max-height: 450px;
+
+  overflow: auto;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+
+  background: #142c28;
+
+  color: #d6f4e7;
+
+  font-family: Consolas, monospace;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media screen and (max-width: 650px) {
+
+  #fhirPreviewDialog {
+
+    padding: 16px;
+
+  }
+
+  .fhir-overview {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .export-button-group {
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    width: 100%;
+
+  }
+
+}
+/* =========================================
+   FHIR sharing controls
+   ========================================= */
+
+#fhirPreviewDialog #verifyShareContent,
+#fhirPreviewDialog #confirmLocalShare {
+
+  float: none;
+
+  position: static;
+
+  display: block;
+
+  margin: 16px 0 16px auto;
+
+  max-width: 100%;
+
+  white-space: normal;
+
+  box-sizing: border-box;
+
+}
+
+#fhirPreviewDialog #shareVerificationResult {
+
+  clear: both;
+
+  display: block;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin: 16px 0;
+
+  padding: 16px 20px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+
+}
+
+#shareVerificationResult:empty {
+
+  display: none !important;
+
+}
+
+@media (max-width: 600px) {
+
+  #fhirPreviewDialog #verifyShareContent,
+  #fhirPreviewDialog #confirmLocalShare {
+
+    width: 100%;
+
+  }
+
+}
+/* SMART Health Link sharing controls */
+
+.fhir-remote-controls {
+
+  margin-top: 28px;
+
+  padding-top: 24px;
+
+  border-top: 1px solid #d5e2dd;
+
+  clear: both;
+
+}
+
+.fhir-consent-label {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin: 20px 0;
+
+  padding: 16px;
+
+  background: #f4f8f6;
+
+  border: 1px solid #c9ddd5;
+
+  border-radius: 12px;
+
+  line-height: 1.6;
+
+  cursor: pointer;
+
+}
+
+.fhir-consent-label input {
+
+  width: 20px;
+
+  height: 20px;
+
+  flex-shrink: 0;
+
+  margin-top: 3px;
+
+  accent-color: #176b57;
+
+}
+
+#fhirPreviewDialog #createSelectedHealthLink {
+
+  display: block;
+
+  float: none;
+
+  position: static;
+
+  margin: 18px 0 18px auto;
+
+}
+
+#createSelectedHealthLink:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+.fhir-remote-status {
+
+  clear: both;
+
+  font-size: 0.95rem;
+
+  line-height: 1.6;
+
+  color: #52665f;
+
+}
+
+@media (max-width: 600px) {
+
+  #createSelectedHealthLink {
+
+    width: 100%;
+
+  }
+
+}
+/* Health Link result panel */
+
+.health-link-result {
+
+  margin-top: 24px;
+  padding: 24px;
+
+  border: 1px solid #c9ddd5;
+  border-radius: 16px;
+
+  background: #f4f8f6;
+
+  text-align: center;
+
+  clear: both;
+
+}
+
+.health-link-result[hidden] {
+
+  display: none !important;
+
+}
+
+.selected-health-qr {
+
+  display: inline-block;
+
+  background: white;
+
+  padding: 24px;
+
+  margin: 16px auto;
+
+  border-radius: 12px;
+
+  max-width: 100%;
+
+  box-sizing: border-box;
+
+}
+
+.selected-health-qr img,
+.selected-health-qr canvas {
+
+  max-width: 100%;
+
+  height: auto;
+
+}
+
+.health-link-actions {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin: 20px 0;
+
+}
+
+.health-link-actions button {
+
+  float: none;
+
+  position: static;
+
+  margin: 0;
+
+}
+
+.health-link-actions button:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+.health-link-warning {
+
+  color: #805400;
+
+  font-weight: 600;
+
+  margin-top: 16px;
+
+}
+
+.health-link-action-status {
+
+  color: #176b57;
+
+  font-weight: 600;
+
+}
+
+#previewLocalQR {
+
+  display: block;
+
+  float: none;
+
+  margin: 16px 0 16px auto;
+
+}
+
+@media (max-width: 600px) {
+
+  .health-link-actions {
+
+    flex-direction: column;
+
+  }
+
+  .health-link-actions button {
+
+    width: 100%;
+
+  }
+
+}

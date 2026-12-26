@@ -1,0 +1,36 @@
+// Fictional amounts per unit. Keys are consistent across products, each with a fixed unit.
+const catalogue=[
+ ["Multivitamin","tablet",{"Vitamin D":1000,"Vitamin C":90},"Multivitamins"],
+ ["Vitamin D3","capsule",{"Vitamin D":2000},"Vitamins"],
+ ["Calcium + D3","tablet",{"Vitamin D":400,Calcium:300},"Minerals"],
+ ["Vitamin C","tablet",{"Vitamin C":250},"Vitamins"],
+ ["Calcium","tablet",{Calcium:250},"Minerals"],
+ ["Vitamin B12","tablet",{"Vitamin B12":100},"Vitamins"],
+ ["B complex","capsule",{"Vitamin B12":20,"Vitamin B6":2,Folate:200},"Vitamins"],
+ ["Vitamin K2","capsule",{"Vitamin K":90},"Vitamins"],
+ ["Vitamin D3 + K2","capsule",{"Vitamin D":1000,"Vitamin K":90},"Vitamins"],
+ ["Magnesium glycinate","capsule",{Magnesium:100},"Minerals"],
+ ["Iron","tablet",{Iron:10},"Minerals"],
+ ["Zinc","tablet",{Zinc:10},"Minerals"],
+ ["Calcium + magnesium","tablet",{Calcium:200,Magnesium:75},"Minerals"],
+ ["Fish oil","softgel",{EPA:180,DHA:120},"Omega-3"],
+ ["Algal omega-3","softgel",{DHA:200},"Omega-3"],
+ ["Probiotic blend","capsule",{"Live cultures":5},"Digestive health"],
+ ["Psyllium fiber","scoop",{Fiber:4},"Digestive health"],
+ ["Inulin","scoop",{Fiber:3},"Digestive health"],
+ ["Whey protein","scoop",{Protein:24},"Sports nutrition"],
+ ["Plant protein","scoop",{Protein:20},"Sports nutrition"],
+ ["Creatine monohydrate","scoop",{Creatine:3},"Sports nutrition"],
+ ["Electrolyte mix","packet",{Sodium:200,Potassium:100,Magnesium:50},"Sports nutrition"],
+ ["Collagen peptides","scoop",{"Collagen peptides":10},"Beauty & joints"],
+ ["Biotin","tablet",{Biotin:30},"Beauty & joints"],
+ ["Glucosamine","tablet",{Glucosamine:500},"Beauty & joints"],
+ ["Turmeric extract","capsule",{"Turmeric extract":300},"Botanicals"],
+ ["Ashwagandha","capsule",{"Ashwagandha extract":150},"Botanicals"],
+ ["Melatonin","tablet",{Melatonin:1},"Sleep & relaxation"],
+ ["L-theanine","capsule",{"L-theanine":100},"Sleep & relaxation"],
+ ["CoQ10","softgel",{CoQ10:100},"Other nutrients"]
+];
+const units={"Vitamin D":"IU","Vitamin B12":"mcg","Vitamin K":"mcg",Folate:"mcg",Biotin:"mcg",
+ Protein:"g",Creatine:"g",Fiber:"g","Collagen peptides":"g","Live cultures":"billion CFU"};
+for(const [, , amounts] of catalogue)for(const k of Object.keys(amounts))units[k]??="mg";
