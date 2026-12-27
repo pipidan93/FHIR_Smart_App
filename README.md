@@ -10,7 +10,7 @@ Supplement Memory helps patients prepare for a visit by combining the supplement
 
 **[Application home on GitHub Pages](https://pipidan93.github.io/FHIR_Smart_App/)** · [Source repository](https://github.com/pipidan93/FHIR_Smart_App)
 
-The Pages link targets the project root. Check that the home page says **Supplement Memory** and offers **Sign in with SMART**. If it shows only the starter app, use the local instructions below for this version.
+Open the application using the GitHub Pages link above. The home page should display **Supplement Memory** and the **Sign in with SMART** button. No additional installation or configuration is required for the hosted demonstration.
 
 1. Open the application home in a current desktop browser with internet access. Choose **Sign in with SMART**. This starts a **patient standalone** launch. The app supplies the sandbox, client ID, scopes and redirect URI. No separate EHR launcher or manual configuration is required.
 2. Choose a fictional patient in the SMART Health IT R4 sandbox. Complete the simulated sign-in and approve access if prompted. Stay in the same tab through the redirect.
